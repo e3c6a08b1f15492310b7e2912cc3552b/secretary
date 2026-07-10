@@ -1,0 +1,17 @@
+services:
+  secretary:
+    build: .
+    container_name: tg_secretary
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Сохраняет файл сессии Telethon и базу SQLite между перезапусками контейнера
+      - ./data:/app/data
+    # Первый запуск интерактивный (нужно ввести код из Telegram), поэтому:
+    #   docker compose run --rm secretary
+    # После успешной авторизации сессия сохранится в ./data, и дальше можно
+    # запускать уже в фоне:
+    #   docker compose up -d
+    stdin_open: true
+    tty: true
